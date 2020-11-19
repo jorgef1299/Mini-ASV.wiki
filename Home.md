@@ -92,6 +92,10 @@ Now, to configure the system just call the librpip pwm script from **/etc/rc.loc
 exit 0
 ```
 
+To finish this topic, we just need to replace the content of /usr/local/bin/librpip-util/librpip-pwm-init by the one presented on the file $HOME/Desktop/Mini-ASV/librpip-pwm-init.
+
+``cat $HOME/Desktop/Mini-ASV/librpip-pwm-init > /usr/local/bin/librpip-util/librpip-pwm-init``
+
 At this moment, you RPi will enable the PWMs at each boot up. You should reboot and make sure everything happened automatically. If all is good, a PWM0 and PWM1 directories should be in /sys/class/pwm/pwmchip0 with rw access.
 
 ## Run DUNE
