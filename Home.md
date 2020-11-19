@@ -100,7 +100,7 @@ At this moment, you RPi will enable the PWMs at each boot up. You should reboot 
 
 ## Run DUNE
 
-In the final version of the vehicle, it's a good idea to run DUNE automatically after the boot.
+In the final version of the vehicle, it's a good idea to **run DUNE automatically after the boot**.
 
 To do that, you have to copy the dune script that is on $HOME/Desktop/Mini-ASV to /usr/bin.
 
