@@ -107,7 +107,7 @@ sudo chmod 755 dune
 ```
 
 Next, you have to add that script to **/etc/rc.local**, in order to start running DUNE after each boot.
-
+Just append the first line of the following code, before the "exit 0".
 ```
 dune start &
 exit 0
