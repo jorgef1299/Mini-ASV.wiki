@@ -117,7 +117,11 @@ dune start &
 exit 0
 ```
 
-If, on the other hand, you want to **manually run DUNE**, you can do it in the hardware or simulation modes. For that, just choose one of the following options:
+If, on the other hand, you want to **manually run DUNE**, you can do it in the hardware or simulation modes. 
+
+``cd /opt/lsts/dune/build/``
+
+And now, choose one of the following options:
 
 ``./dune-launcher -m -p Hardware -c mini-asv``
 
