@@ -61,5 +61,36 @@ Now, we are ready to install OpenCV on the system.
 
 `` sudo make install``
 
+## Install Librpip
 
+In order to generate 2 PWMs to control the thrusters of the vehicle, we will use the librpip library as a bridge to implement 2 hardware PWMs.
+
+The library package can be downloaded using this [link](http://librpip.frasersdev.net/wp-content/uploads/2016/06/librpip-0.4.0.tar.gz).
+
+### Build and install
+
+```
+cd $HOME/Downloads
+tar xvzf librpip-x.y.z.tar.gz
+cd librpip-x.y.z
+./configure
+make
+sudo make install
+```
+
+### Configure PWMs
+
+To configure the two PWMs on the GPIO pins 12 and 13, open the file **/boot/config.txt** and append the following line:
+
+``dtoverlay=pwm-2chan,pin=12,func=4,pin2=13,func2=4``
+
+Now, to configure the system just call the librpip pwm script from **/etc/rc.local** by adding it before the ‘exit 0’ like so:
+
+```
+/usr/local/bin/librpip-util/librpip-pwm-init
+
+exit 0
+```
+
+At this moment, you RPi will enable the PWMs at each boot up. You should reboot and make sure everything happened automatically. If all is good a PWM0 and a PWM1 directories should be in /sys/class/pwm/pwmchip0 with rw access.
 
