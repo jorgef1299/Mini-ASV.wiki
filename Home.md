@@ -92,5 +92,30 @@ Now, to configure the system just call the librpip pwm script from **/etc/rc.loc
 exit 0
 ```
 
-At this moment, you RPi will enable the PWMs at each boot up. You should reboot and make sure everything happened automatically. If all is good a PWM0 and a PWM1 directories should be in /sys/class/pwm/pwmchip0 with rw access.
+At this moment, you RPi will enable the PWMs at each boot up. You should reboot and make sure everything happened automatically. If all is good, a PWM0 and PWM1 directories should be in /sys/class/pwm/pwmchip0 with rw access.
+
+## Run DUNE
+
+In the final version of the vehicle, it's a good idea to run dune automatically after the boot.
+
+To do that, you have to copy the dune script that is on $HOME/Desktop/Mini-ASV to /usr/bin.
+
+```
+sudo cp $HOME/Desktop/Mini-ASV/dune /usr/bin
+cd /usr/bin
+sudo chmod 755 dune
+```
+
+Next, you have to add that script to /etc/rc.local, in order to start running DUNE after each boot.
+
+```
+**dune start &**
+exit 0
+```
+
+If, on the other hand, you want to manually run dune, you can do it in the hardware or simulation modes. For that, just choose one of the following options:
+
+``./dune-launcher -m -p Hardware -c mini-asv``
+
+``./dune-launcher -m -p Simulation -c mini-asv``
 
